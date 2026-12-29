@@ -1,5 +1,7 @@
 # ERF 类案检索智能体
 
+> 开源地址：https://github.com/yangqxuan-work/lcr-platform
+
 输入一段待检案情，系统检索相似判决，逐句给出"哪几句话支持相似、哪几句话相反"的证据，再由智能体写出引文经过核验的类案对比和报告。
 
 输出是检索线索，不构成法律意见。
@@ -129,7 +131,7 @@ LCR_MARK_MODEL=<模型名> tools/run-marking.sh   # 网关没有 claude-haiku-5-
 
 ```bash
 npm run typecheck    # 后端、前端、共享类型
-npm test             # 后端 207 个测试 + 前端测试
+npm test             # 后端 286 个测试 + 前端 72 个测试
 ```
 
 检索服务的接口可以直接看：`GET http://127.0.0.1:30190/health`、`GET /api/v1/queries`，逐案报告页 `GET /api/v1/report?query_id=<id>`。
