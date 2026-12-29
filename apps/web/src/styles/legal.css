@@ -1,0 +1,94 @@
+@import "./legal-controls.css";
+@import "./legal-results.css";
+@import "./legal-reader.css";
+@import "./legal-overlay.css";
+@import "./legal-history.css";
+@import "./legal-ask.css";
+@import "./legal-motion.css";
+@import "./legal-stage.css";
+
+/* 类案检索。颜色沿用 tokens.css 的变量，这里只补「提示」「相关程度」两类。 */
+:root {
+  --lg-notice: #8a5a00;
+  --lg-notice-bg: rgba(217, 119, 6, 0.12);
+    --lg-high: var(--success);
+  --lg-mid: var(--accent);
+  --lg-low: var(--text-dim);
+}
+html.dark,
+[data-theme="dark"] {
+  --lg-notice: #fbbf24;
+  --lg-notice-bg: rgba(251, 191, 36, 0.14);
+}
+
+.lg-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.lg-root :focus-visible,
+.lg-modal :focus-visible,
+.lg-card :focus-visible,
+.lg-hist :focus-visible,
+.lg-mode :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lg-hint { color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+.lg-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lg-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.lg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.lg-open-error { width: min(560px, 100%); margin: 0 auto; padding: 32px 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-root *, .lg-overlay, .lg-overlay *, .lg-hist *, .lg-mode *, .lg-status-line, .lg-status-line::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 品牌图的底板：logo 是透明底的深色线条，浅色和深色主题下都放在白色圆角板上。 */
+.brand-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 22%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+  line-height: 0;
+}
+.brand-plate img {
+  display: block;
+  object-fit: contain;
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.auth-title { flex-wrap: wrap; row-gap: 14px; }

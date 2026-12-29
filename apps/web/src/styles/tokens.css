@@ -1,0 +1,57 @@
+/*
+ * 颜色和字体变量。取值和 app/globals.css（pi-web 的配色）一致，
+ * 登录页也用这一套；danger、success 等 globals.css 没有的变量只在这里定义。
+ * pi-web: MIT License, Copyright (c) 2026 agegr
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fbfbfd;
+  --bg-panel: #f3f4f8;
+  --bg-hover: #ebedf4;
+  --bg-selected: #e2e5f0;
+  --border: #e0e2ec;
+  --text: #1b1d28;
+  --text-muted: #62677a;
+  --text-dim: #6f7487;
+  --accent: #4c5fd6;
+  --accent-hover: #3e50bc;
+  --accent-contrast: #ffffff;
+  --user-bg: #eef1fd;
+  --tool-bg: #f5f6fa;
+  --bg-subtle: rgba(76, 95, 214, 0.04);
+  --danger: #dc2626;
+  --success: #15803d;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.10);
+}
+
+html.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171821;
+  --bg-panel: #1f212c;
+  --bg-hover: #292b38;
+  --bg-selected: #333648;
+  --border: #33364a;
+  --text: #e9eaf2;
+  --text-muted: #9ca1b5;
+  --text-dim: #8a8fa6;
+  --accent: #94a7ff;
+  --accent-hover: #aebdff;
+  --accent-contrast: #171821;
+  --user-bg: #232946;
+  --tool-bg: #1d1f2b;
+  --bg-subtle: rgba(148, 167, 255, 0.05);
+  --danger: #f87171;
+  --success: #4ade80;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+:root {
+  /* 同 globals.css 的 --font-sans。 */
+  --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}

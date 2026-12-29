@@ -1,0 +1,32 @@
+# 运行时数据：用户库、各用户 Key/会话/报告、审计、日志
+/data/
+/logs/
+*.pid
+
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# 环境变量与证书
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# 内部资料，任何情况下不入库
+*脱敏映射表*
+**/04_来源依据/
+**/02_案例YAML/
+
+# 系统与编辑器
+.DS_Store
+.vscode/
+.idea/
+
+# ku 命令行二进制（首次使用时由 bin/ku 下载）
+agent/ku-doc-manage/bin/ku-*

@@ -1,0 +1,88 @@
+/* 按钮、链接、标签、相关程度、状态提示。 */
+.lg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.lg-btn:hover:not(:disabled) { background: var(--bg-hover); }
+.lg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.lg-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); font-weight: 600; }
+.lg-btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.lg-btn-secondary { background: var(--bg-panel); }
+.lg-btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
+.lg-btn-chip { min-height: 28px; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+.lg-btn-chip[aria-pressed="true"] { background: var(--bg-selected); border-color: var(--accent); color: var(--text); font-weight: 600; }
+.lg-btn-chip[aria-pressed="true"]:disabled { opacity: 1; cursor: default; }
+.lg-inline-btn { margin-left: 8px; min-height: 26px; padding: 1px 10px; }
+.lg-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
+.lg-link:hover { text-decoration: underline; }
+
+.lg-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 相关程度：文字为主，颜色只是辅助。 */
+.lg-level {
+  --lg-level: var(--lg-low);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lg-level) 14%, transparent);
+  color: color-mix(in srgb, var(--lg-level) 72%, var(--text));
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.lg-level-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lg-level); }
+.lg-level[data-level="high"] { --lg-level: var(--lg-high); }
+.lg-level[data-level="medium"] { --lg-level: var(--lg-mid); }
+.lg-level[data-level="low"] { --lg-level: var(--lg-low); }
+
+.lg-state {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.lg-state-error { border-style: solid; border-color: var(--danger); color: var(--danger); }
+.lg-state-error p { margin: 0 0 8px; }
+.lg-error-text { color: var(--danger); }
+.lg-callout {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--lg-notice);
+  border-radius: 0 8px 8px 0;
+  background: var(--lg-notice-bg);
+  font-size: 13px;
+}
+
+@media (max-width: 899px) {
+  .lg-btn { min-height: 40px; }
+  .lg-btn-chip { min-height: 36px; }
+  .lg-inline-btn { min-height: 32px; }
+}

@@ -1,0 +1,43 @@
+/* 弹层（报告）和对话里的报告卡片。弹层挂在 body 下，颜色变量来自 :root。 */
+.lg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.5);
+}
+.lg-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: var(--shadow-card);
+}
+.lg-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.lg-modal-head h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.lg-modal-body { flex: 1; min-height: 0; padding: 14px 16px 18px; overflow: auto; }
+.lg-report-frame { width: 100%; height: 70vh; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.lg-report-text { max-height: 70vh; overflow: auto; }
+.lg-code { display: block; padding: 6px 8px; border-radius: 6px; background: var(--bg-panel); font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.lg-card {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 13px;
+}
+.lg-card p { margin: 6px 0 0; }
+.lg-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }

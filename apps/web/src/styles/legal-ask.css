@@ -1,0 +1,93 @@
+/* 对话里的检索上下文卡片。 */
+.lg-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+.lg-ask-head { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lg-ask-title { color: var(--text-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.lg-ask-text {
+  align-self: stretch;
+  max-width: 100%;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.7;
+  user-select: text;
+}
+.lg-ask-cases { align-self: stretch; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lg-ask-case {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.lg-ask-case[aria-current="true"] { border-color: var(--accent); background: var(--bg-selected); }
+.lg-ask-rank {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+.lg-ask-case-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-ask-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+
+
+.lg-tool-step { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--text-muted); font-size: 12px; }
+.lg-tool-step strong { margin-right: 5px; color: var(--text); font-weight: 650; }
+.lg-tool-step-icon { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--success); color: white; font-size: 11px; font-weight: 700; }
+.lg-tool-step[data-error] .lg-tool-step-icon { background: var(--lg-notice); }
+
+.lg-tool-result { display: grid; gap: 6px; }
+.lg-tool-evidence { margin-left: 25px; padding: 8px 10px; border-left: 2px solid var(--border); color: var(--text-muted); font-size: 12px; line-height: 1.65; }
+
+/* 回答里的案例名：可点开的案例链接。 */
+.lg-case-link {
+  display: inline;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lg-case-link:hover { border-bottom-style: solid; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.lg-case-modal { height: min(78vh, 900px); min-height: 360px; }
+.lg-case-modal .lg-detail-bar { display: none; }
+
+/* 北大法宝法条卡片 */
+.lg-statute-card { display: grid; gap: 6px; }
+.lg-statute-source { padding: 1px 8px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.lg-statute-list { display: grid; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
+.lg-statute-item, .lg-statute-check { padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
+.lg-statute-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.lg-statute-meta { color: var(--text-muted); font-size: 11px; }
+.lg-statute-text { margin-top: 4px; color: var(--text); font-size: 12px; line-height: 1.7; white-space: pre-wrap; }
+.lg-statute-link { display: inline-block; margin-top: 4px; color: var(--accent); font-size: 12px; text-decoration: none; }
+.lg-statute-link:hover { text-decoration: underline; }
+.lg-statute-status { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--lg-notice); color: white; font-size: 10px; font-weight: 700; }
+.lg-statute-status[data-ok] { background: var(--success); }

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+numpy
+pyyaml
+# 以下仅 ERF 打分器需要（ERF 权重到位后）
+torch
+transformers
+# 测试
+pytest
+httpx

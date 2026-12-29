@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "刑事类案检索",
+  "short_name": "类案检索",
+  "description": "刑事案件类案检索 · 关键事实逐句标注",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a1a1a",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

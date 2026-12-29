@@ -1,0 +1,21 @@
+.wx-page { display: grid; gap: 14px; }
+.wx-intro, .wx-note { margin: 0; color: var(--text-dim); font-size: 13px; line-height: 1.6; }
+.wx-note { color: var(--text-muted); font-size: 12px; }
+.wx-card { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); }
+.wx-state-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wx-state { font-size: 15px; color: var(--text); }
+.wx-meta { color: var(--text-muted); font-size: 12px; }
+.wx-message { margin: 0; color: var(--text-dim); font-size: 13px; line-height: 1.55; }
+.wx-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); flex: none; }
+.wx-dot-connected { background: var(--success); }
+.wx-dot-failed { background: var(--danger); }
+.wx-dot-waiting_scan, .wx-dot-scanned { background: var(--accent); animation: wx-pulse 1.4s ease-in-out infinite; }
+.wx-scan { display: grid; justify-items: start; gap: 10px; }
+.wx-qr { width: 200px; height: 200px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.wx-hint { margin: 0; max-width: 360px; color: var(--text-dim); font-size: 12.5px; line-height: 1.55; }
+.wx-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wx-confirm { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-subtle); }
+.wx-confirm p { margin: 0; font-size: 13px; line-height: 1.55; }
+@keyframes wx-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .wx-dot-waiting_scan, .wx-dot-scanned { animation: none; } }
+@media (max-width: 760px) { .wx-qr { width: min(200px, 60vw); height: auto; aspect-ratio: 1; } }

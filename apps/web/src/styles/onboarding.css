@@ -1,0 +1,200 @@
+/* 快速开始引导（components/OnboardingTour.tsx）。
+   圈出真实界面上的入口，示例区直接用真实组件的样式；这里只管弹窗、高亮框和出场动画。
+   元素的默认样式就是动画终点，keyframes 只写起点；减少动态时去掉动画，直接看到终态。 */
+
+.onboarding-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.38);
+}
+
+/* 有锚点时遮罩由高亮框的外阴影负责，背景层只拦点击。 */
+.onboarding-backdrop[data-spotlight] {
+  background: transparent;
+}
+
+.onboarding-ring {
+  position: fixed;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 9999px rgba(0, 0, 0, 0.38);
+  transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+  animation: ob-fade 0.2s ease both;
+}
+
+.onboarding-surface {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 18px 22px 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+  animation: ob-surface 0.2s ease both;
+}
+
+.onboarding-surface[data-placed] {
+  position: fixed;
+  transition: top 0.25s ease, left 0.25s ease;
+}
+
+.onboarding-surface > * {
+  flex-shrink: 0;
+}
+
+.onboarding-head,
+.onboarding-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.onboarding-kicker {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.onboarding-sample-tag {
+  margin-left: 8px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* 示例区：里面是真实的录入框、评分卡、案例卡和反馈按钮。弹窗被限高时只有这一块收缩。 */
+.onboarding-demo {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.onboarding-demo[data-clipped] {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+}
+
+.onboarding-demo-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.onboarding-sample-answer {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.onboarding-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+
+.onboarding-field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.onboarding-field-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  padding: 7px 10px;
+  outline: none;
+}
+
+/* 示例区里的内容逐行出场。 */
+.onboarding-demo .onboarding-field,
+.onboarding-demo .onboarding-sample-answer {
+  animation: ob-rise 0.3s ease both;
+}
+
+.onboarding-demo .onboarding-sample-answer:nth-child(2) { animation-delay: 0.12s; }
+
+.onboarding-sample-answer mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: inherit;
+}
+
+.onboarding-title {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.onboarding-body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.onboarding-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.onboarding-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  transition: width 0.2s, background-color 0.2s;
+}
+
+.onboarding-dots span[data-active] {
+  width: 18px;
+  background: var(--accent);
+}
+
+.onboarding-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- 动画起点 ---- */
+
+@keyframes ob-surface { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes ob-fade { from { opacity: 0; } }
+@keyframes ob-rise { from { opacity: 0; transform: translateY(6px); } }
+
+@media (max-width: 480px) {
+  .onboarding-surface {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-ring,
+  .onboarding-surface,
+  .onboarding-surface * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,162 @@
+/* 设置 → 技能（SkillsPage.tsx）。颜色变量见 app/globals.css 和 styles/tokens.css。 */
+
+.skill-card {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.skill-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.skill-card h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.skill-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.skill-switch input {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.skill-description {
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.skill-meta {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.skill-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.skill-danger:not(:disabled) {
+  color: var(--danger);
+}
+
+.skill-empty {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.skill-empty p {
+  margin: 0 0 12px;
+}
+
+.skill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.skill-form h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.skill-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skill-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skill-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.skill-input,
+.skill-textarea {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.skill-input {
+  min-height: 32px;
+}
+
+.skill-textarea {
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.skill-input:focus,
+.skill-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.skill-form-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.skill-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-add {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.skill-truncated-note {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}

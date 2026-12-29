@@ -1,0 +1,52 @@
+# erf-server 配置。相对路径一律相对本文件所在目录。
+host: 127.0.0.1
+port: 30190
+
+data:
+  store_dir: runtime/store        # scripts/build_store.py 的输出
+  bm25_cache_dir: runtime/bm25    # 首次启动构建，之后直接读缓存
+  feedback_dir: runtime/feedback
+  eval_dir: runtime/eval          # 指标页只读这里的 *.json
+  annotations_dir: runtime/annotations   # scripts/annotate.py 的输出（离线标注）
+  marks_dir: marks                # tools/mark-key-sentences.ts 的输出：句子级关键句和证据值
+
+# 预计算演示模式：live=false 时不加载权重、不实时打分，只回答缓存里已有的结果；
+# 缓存里没有就回 409 precomputed_miss。有 GPU 的机器要实时检索就改成 true（或设环境变量 ERF_LIVE=1）。
+retrieve:
+  live: false
+
+search:
+  pool_k_max: 100
+  top_k_max: 50
+  free_text_max_chars: 6000
+
+# 把用户写的案情对到最相近的评测案情；相似度低于 min_similarity 时 close=false。
+match:
+  min_similarity: 0.06
+  reuse_cached_ranking: true      # 案情相近时直接用该评测案情已缓存的排序和证据（见 README「结果缓存」）
+
+# 检索结果缓存：按引擎指纹隔离，换权重或参数后旧条目自动失效。
+cache:
+  enabled: true
+  dir: runtime/cache
+
+# 切分参数必须与训练一致（sentence 模式，K=64，每句最多读 128 字）。
+model:
+  split_mode: sentence
+  max_instances: 64               # K
+  max_len_per_inst: 128
+  query_max_char: 256
+  max_len: 512
+  tau: 0.1
+  lambda_alpha: 1.0
+
+# scorer: auto 时，ERF 权重与 Criminal-BERT 目录都存在才启用 ERF，否则用词面演示打分器。
+# scorer: erf 时，缺文件或键名不匹配直接启动失败，不回退。
+scorer:
+  mode: auto                      # auto | lexical | erf
+  device: cpu                     # auto | cpu | cuda | mps
+  erf_weights: runtime/models/erf_ep12.pth      # deploy_clean_s64 第 13 轮（调参集最优，ep12）
+  model_path: runtime/models/criminal-bert      # 只含 config.json 和 vocab.txt，结构由权重文件补全
+  strict_load: true
+  warmup_forward: true            # 加载后先跑一次极小的前向，首个真实请求不再多等
+  lexical_selection: best         # best: 全文按匹配度选 K 句；prefix: 与模型一致取前 K 个实例

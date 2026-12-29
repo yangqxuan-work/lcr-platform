@@ -1,0 +1,7 @@
+.venv/
+runtime/store/
+runtime/bm25/
+runtime/feedback/
+__pycache__/
+*.pyc
+.pytest_cache/

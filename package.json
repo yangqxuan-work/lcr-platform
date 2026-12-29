@@ -1,0 +1,24 @@
+{
+  "name": "lcr-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w server",
+    "test": "npm test -w server && npm test -w apps/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "admin": "npm run admin -w server --",
+    "plugins": "npm run plugins -w server --"
+  }
+}

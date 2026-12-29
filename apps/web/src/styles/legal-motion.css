@@ -1,0 +1,43 @@
+/*
+ * 检索 ↔ 对话的切换动画（View Transitions）。
+ * 侧栏留在原地；右侧内容区（lg-main）按方向滑动淡入；案情文字（lg-query）从顶部栏滑进对话里的上下文卡片；
+ * 模式切换的滑块和文字各自成组，所以滑块能滑过去而不是闪一下。
+ */
+.lg-main { view-transition-name: lg-main; }
+.lg-root .lg-qtext,
+.lg-ask-text { view-transition-name: lg-query; }
+/* 同一时刻只能有一个元素叫 lg-query：被隐藏的那个视图不参与。 */
+[aria-hidden="true"] .lg-qtext,
+[aria-hidden="true"] .lg-ask-text { view-transition-name: none; }
+.lg-mode-pill { view-transition-name: lg-mode-pill; }
+.lg-mode-tab:nth-of-type(1) { view-transition-name: lg-mode-t0; }
+.lg-mode-tab:nth-of-type(2) { view-transition-name: lg-mode-t1; }
+html[data-vt-dir] .lg-mode-pill { transition: none; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+::view-transition-group(lg-mode-pill),
+::view-transition-group(lg-mode-t0),
+::view-transition-group(lg-mode-t1) { animation-duration: 0.22s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(lg-mode-t0), ::view-transition-new(lg-mode-t0),
+::view-transition-old(lg-mode-t1), ::view-transition-new(lg-mode-t1) { mix-blend-mode: normal; }
+
+::view-transition-old(lg-main),
+::view-transition-new(lg-main) { mix-blend-mode: normal; animation-duration: 0.24s; animation-timing-function: ease-out; animation-fill-mode: both; }
+::view-transition-old(lg-main) { animation-name: lg-vt-out-left; }
+::view-transition-new(lg-main) { animation-name: lg-vt-in-right; }
+html[data-vt-dir="back"]::view-transition-old(lg-main) { animation-name: lg-vt-out-right; }
+html[data-vt-dir="back"]::view-transition-new(lg-main) { animation-name: lg-vt-in-left; }
+@keyframes lg-vt-out-left { to { opacity: 0; transform: translateX(-12px); } }
+@keyframes lg-vt-in-right { from { opacity: 0; transform: translateX(12px); } }
+@keyframes lg-vt-out-right { to { opacity: 0; transform: translateX(12px); } }
+@keyframes lg-vt-in-left { from { opacity: 0; transform: translateX(-12px); } }
+
+::view-transition-group(lg-query) { animation-duration: 0.34s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(lg-query),
+::view-transition-new(lg-query) { height: 100%; object-fit: none; object-position: left top; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

@@ -1,0 +1,67 @@
+/*
+ * 检索过程与结果入场：
+ * 检索中是几步依次打勾的面板；结果出来后问题栏、候选案例、关键句依次轻轻升起。
+ * 入场动画只在 data-reveal 存在的那一小段时间里播，切换模式或重新显示时不会重播。
+ */
+.lg-stage {
+  display: flex; flex-direction: column; gap: 16px;
+  width: 100%; padding: 20px 22px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--bg-panel);
+  animation: lg-rise 0.26s ease-out both;
+}
+.lg-open-stage { display: flex; flex: 1; align-items: flex-start; justify-content: center; padding: 56px 20px; }
+.lg-open-stage .lg-stage { width: min(520px, 100%); }
+.lg-stage-query {
+  display: -webkit-box; margin: 0; overflow: hidden;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+  color: var(--text-muted); font-size: 13.5px; line-height: 1.7;
+}
+.lg-stage-bar { height: 3px; overflow: hidden; border-radius: 2px; background: var(--bg-hover); }
+.lg-stage-bar > span { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width 0.3s ease-out; }
+.lg-stage-list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.lg-stage-list li { display: flex; align-items: center; gap: 12px; color: var(--text-dim); font-size: 14.5px; transition: color 0.2s; }
+.lg-stage-list li[data-state="work"] { color: var(--text); font-weight: 600; }
+.lg-stage-list li[data-state="done"] { color: var(--text-muted); }
+.lg-stage-mark {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border: 1.5px solid var(--border); border-radius: 50%;
+  color: var(--accent-contrast); transition: background 0.2s, border-color 0.2s;
+}
+.lg-stage-list li[data-state="work"] .lg-stage-mark { border-color: var(--accent); animation: lg-pulse 1.1s ease-in-out infinite; }
+.lg-stage-list li[data-state="done"] .lg-stage-mark { border-color: var(--accent); background: var(--accent); }
+.lg-stage-plain { margin: 0; color: var(--text-muted); font-size: 14px; }
+.lg-stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; }
+.lg-stage-tag {
+  padding: 0 8px; border-radius: 999px; background: var(--bg-hover);
+  color: var(--text-muted); font-size: 12px; line-height: 20px;
+}
+.lg-stage-foot .lg-link { margin-left: auto; font-size: 12px; }
+.lg-miss {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-panel);
+}
+.lg-miss-title { margin: 0; font-size: 14px; font-weight: 600; }
+.lg-miss .lg-hint { margin: 0; }
+
+@keyframes lg-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@keyframes lg-rise { from { opacity: 0; transform: translateY(8px); } }
+
+.lg-result[data-reveal] .lg-qhead { animation: lg-rise 0.3s ease-out both; }
+.lg-result[data-reveal] .lg-hits > li {
+  animation: lg-rise 0.32s ease-out both;
+  animation-delay: calc(min(var(--i, 0), 10) * 40ms + 60ms);
+}
+.lg-blocks[data-reveal] > .lg-block {
+  animation: lg-rise 0.28s ease-out both;
+}
+.lg-blocks[data-reveal] > .lg-block:nth-child(2) { animation-delay: 80ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-stage, .lg-result[data-reveal] .lg-qhead, .lg-result[data-reveal] .lg-hits > li, .lg-blocks[data-reveal] > .lg-block { animation: none; }
+  .lg-stage-list li[data-state="work"] .lg-stage-mark { animation: none; }
+  .lg-stage-bar > span { transition: none; }
+}
